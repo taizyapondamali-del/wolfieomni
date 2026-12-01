@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Wolfieomnie – Minecraft Store</title>
+<style>
+:root{--bg:#f4f7f2;--surface:#fff;--text:#1d2a1d;--muted:#5d6b5d;--accent:#3c8527;--accent-d:#2d6a1c;--border:#d8e2d3;--hero:#1f3d17;--herotext:#fff;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#121712;--surface:#1b231b;--text:#e8f0e5;--muted:#9fb09b;--accent:#5fbf45;--accent-d:#4aa832;--border:#2b382a;--hero:#0e1f0a}}
+:root[data-theme="dark"]{--bg:#121712;--surface:#1b231b;--text:#e8f0e5;--muted:#9fb09b;--accent:#5fbf45;--accent-d:#4aa832;--border:#2b382a;--hero:#0e1f0a}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.5}
+.wrap{max-width:960px;margin:0 auto;padding:0 20px}
+header{background:var(--hero);color:var(--herotext);padding:56px 0 48px;text-align:center}
+.logo{font-size:2rem;font-weight:800;letter-spacing:.5px}
+.logo span{color:#7dde5f}
+header p{max-width:520px;margin:12px auto 24px;opacity:.9}
+.btn{display:inline-block;background:var(--accent);color:#fff;text-decoration:none;font-weight:700;padding:12px 22px;border-radius:8px;border:0;cursor:pointer;font-size:1rem}
+.btn:hover{background:var(--accent-d)}
+section{padding:40px 0}
+h2{margin:0 0 20px;font-size:1.5rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:24px;display:flex;flex-direction:column;gap:10px}
+.card h3{margin:0;font-size:1.25rem}
+.tag{font-size:.75rem;font-weight:700;color:var(--accent);text-transform:uppercase;letter-spacing:.06em}
+.card ul{margin:0;padding-left:18px;color:var(--muted)}
+.price{font-size:1.3rem;font-weight:800}
+.card .btn{margin-top:auto;text-align:center}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;counter-reset:s}
+.step{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:18px;counter-increment:s}
+.step::before{content:counter(s);display:inline-flex;width:28px;height:28px;border-radius:50%;background:var(--accent);color:#fff;align-items:center;justify-content:center;font-weight:700;margin-bottom:8px}
+.step p{margin:0;color:var(--muted)}
+footer{border-top:1px solid var(--border);padding:24px 0;text-align:center;color:var(--muted);font-size:.9rem}
+.wa{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));background:#25d366;color:#fff;text-decoration:none;font-weight:700;padding:14px 18px;border-radius:999px;box-shadow:0 4px 14px rgba(0,0,0,.3)}
+header{position:relative;overflow:hidden}
+header .wrap{position:relative;z-index:1}
+.logo{animation:drop .8s ease both}
+.logo span{display:inline-block;animation:bob 3s ease-in-out infinite}
+header p{animation:rise .8s .2s ease both}
+header .btn{animation:rise .8s .4s ease both}
+.blk{position:absolute;width:26px;height:26px;background:#7dde5f;opacity:.18;border-radius:3px;animation:float 8s ease-in-out infinite}
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .6s ease,transform .6s ease}
+.reveal.in{opacity:1;transform:none}
+.card{transition:opacity .6s ease,transform .35s ease,box-shadow .25s ease,border-color .25s ease}
+.card.in:hover{transform:translateY(-6px);box-shadow:0 10px 24px rgba(0,0,0,.18);border-color:var(--accent)}
+.btn{transition:transform .15s ease,background .2s ease}
+.btn:hover{transform:scale(1.05)}
+.wa{animation:pulse 2s infinite}
+@keyframes drop{from{opacity:0;transform:translateY(-30px)}to{opacity:1;transform:none}}
+@keyframes rise{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+@keyframes float{0%,100%{transform:translateY(0) rotate(0deg)}50%{transform:translateY(-24px) rotate(45deg)}}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(37,211,102,.6)}70%{box-shadow:0 0 0 16px rgba(37,211,102,0)}100%{box-shadow:0 0 0 0 rgba(37,211,102,0)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="logo">Wolfie<span>omnie</span></div>
+    <p>Get Minecraft Java Edition and Bedrock Edition. Fast service, simple ordering on WhatsApp.</p>
+    <a class="btn" id="hero-wa" href="#" target="_blank" rel="noopener">Order on WhatsApp</a>
+  </div>
+</header>
+
+<main class="wrap">
+  <section>
+    <h2>Our products</h2>
+    <div class="grid" id="products"></div>
+  </section>
+  <section>
+    <h2>How to order</h2>
+    <div class="steps">
+      <div class="step"><p>Pick the edition you want.</p></div>
+      <div class="step"><p>Tap “Order on WhatsApp” to message us.</p></div>
+      <div class="step"><p>Confirm payment details with us.</p></div>
+      <div class="step"><p>Receive your game and start playing.</p></div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">© <span id="yr"></span> Wolfieomnie · Not affiliated with Mojang or Microsoft. Minecraft is a trademark of Mojang AB.</div>
+</footer>
+<a class="wa" id="float-wa" href="#" target="_blank" rel="noopener">💬 WhatsApp</a>
+
+<script>
+// ===== EDIT HERE =====
+var PHONE = "260571268737";
+var PRODUCTS = [
+  {name:"Minecraft Java Edition", tag:"PC · Windows / Mac / Linux", price:"K300",
+   features:["Full Java Edition game","Huge mod and server community","Works on Windows, Mac and Linux"]},
+  {name:"Minecraft Bedrock Edition", tag:"Windows · Mobile · Console", price:"K250",
+   features:["Full Bedrock Edition game","Play with friends across devices","Marketplace and realms support"]}
+];
+// =====================
+function link(text){return "https://wa.me/"+PHONE+"?text="+encodeURIComponent(text);}
+var box=document.getElementById("products");
+PRODUCTS.forEach(function(p){
+  var c=document.createElement("div");c.className="card";
+  var t=document.createElement("div");t.className="tag";t.textContent=p.tag;
+  var h=document.createElement("h3");h.textContent=p.name;
+  var u=document.createElement("ul");
+  p.features.forEach(function(f){var li=document.createElement("li");li.textContent=f;u.appendChild(li);});
+  var pr=document.createElement("div");pr.className="price";pr.textContent=p.price;
+  var a=document.createElement("a");a.className="btn";a.target="_blank";a.rel="noopener";
+  a.href=link("Hi Wolfieomnie, I want to order "+p.name+".");a.textContent="Order on WhatsApp";
+  [t,h,u,pr,a].forEach(function(e){c.appendChild(e);});
+  box.appendChild(c);
+});
+var general=link("Hi Wolfieomnie, I'd like to order Minecraft.");
+document.getElementById("hero-wa").href=general;
+document.getElementById("float-wa").href=general;
+document.getElementById("yr").textContent=new Date().getFullYear();
+var hd=document.querySelector("header");
+for(var i=0;i<8;i++){var b=document.createElement("div");b.className="blk";b.style.left=(6+i*12)+"%";b.style.top=(10+(i*37)%70)+"%";b.style.animationDelay=(i*0.9)+"s";hd.appendChild(b);}
+var items=document.querySelectorAll(".card,.step,section h2");
+items.forEach(function(el,i){el.classList.add("reveal");el.style.transitionDelay=((i%4)*0.1)+"s";});
+function show(el){el.classList.add("in");setTimeout(function(){el.style.transitionDelay="0s";},1000);}
+if("IntersectionObserver" in window){
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){show(e.target);io.unobserve(e.target);}});},{threshold:0.15});
+  items.forEach(function(el){io.observe(el);});
+}else{items.forEach(show);}
+</script>
+</body>
+</html>
